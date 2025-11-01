@@ -1,0 +1,32 @@
+/**:
+  ros__parameters:
+    pid:
+      mass: 30
+      inertial:
+        ixx: 9.339
+        ixy: 0.005984
+        ixz: 0.1033
+        iyy: 10.66
+        iyz: 0.009528
+        izz: 15.61
+        # ixx: 9.339
+        # ixy: 0.005984
+        # ixz: 0.1033
+        # iyy: 10.66
+        # iyz: 0.009528
+        # izz: 15.61
+
+
+
+# /**:
+#   ros__parameters:
+#     pid:
+#       mass: 75
+#       inertial:
+#         ixx: 525.39
+#         ixy: 0
+#         ixz: 0
+#         iyy: 794.20
+#         iyz: 0
+#         izz: 691.23
+

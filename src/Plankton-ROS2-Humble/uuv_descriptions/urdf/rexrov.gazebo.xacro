@@ -1,0 +1,116 @@
+<?xml version="1.0"?>
+<!-- Copyright (c) 2016 The UUV Simulator Authors.
+     All rights reserved.
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">   
+    <!--
+    Center of buoyancy according to eq. (3.1) p. 28 in Berg2012.
+    The original values, [0.0822, -0.00773, 0.3872] however, seem to
+    assume NWU (otherwise cob is below cog?).
+    -->
+    <xacro:property name="cob" value="0 0 0.2"/>
+    <!-- Volume, see p.31 in Berg2012 -->
+    <xacro:property name="volume" value="0.4"/>
+
+    <xacro:macro name="rexrov_hydro_model" params="namespace">
+        <link name="${namespace}/base_link">
+            <neutrally_buoyant>0</neutrally_buoyant>
+            <volume>${volume}</volume>
+            <box>
+                <width>7.28492</width>
+                <length>6.53</length>
+                <height>3.97403</height>
+            </box>
+            <center_of_buoyancy>${cob}</center_of_buoyancy>
+            <hydrodynamic_model>
+                <type>fossen</type>
+                <!-- Added mass: see p.28 in Berg2012 -->
+                <added_mass>
+                    11.601000	-0.005115	3.862900	0.022529	-0.079199	-0.067153
+                    0.002076	13.909000	0.001049	-0.474970	0.000919	0.785040
+                    3.887200	0.012359	39.698000	0.233740	-0.530530	-0.022294
+                    0.021971	-0.468030	0.232020	0.264540	-0.003670	-0.007125
+                    -0.069979	0.001127	-0.527810	-0.003652	0.496170	0.000590
+                    -0.067312	0.787790	-0.023318	-0.007446	0.000742	0.281340
+                </added_mass>
+                <!-- Linear damping: see p.31 in Berg2012 -->
+                <linear_damping>
+                    5.4048E-08 2.2904E-08 1.6869E-03 6.0918E-08 3.2263E-08 -1.1442E-10
+                    <!-- 0.000000054048 0.000000022904    0.0016869  0.000000060918   0.000000032263    -0.00000000011442 -->
+                </linear_damping>
+                <!-- Non-linear damping: see p.30 in Berg2012 -->
+                <quadratic_damping>
+                    -3.1605445 -5.9580546 -8.8727866 -0.51571047 -0.43036214 -0.34269299
+                    <!-- -7.308484 -41.047221 -3.8691 -27.535857 -52.387207 -24.975774 -->
+                </quadratic_damping>
+            </hydrodynamic_model>
+        </link>
+    </xacro:macro>
+
+</robot>
+
+<!--previou params 0.011601   -0.0000051150   0.0038629   0.000022529   -0.000079199   -0.000067153
+                    0.0000020757   0.013909   0.0000010488   -0.00047497   0.00000091948   0.00078504
+                    0.0038872   0.000012359   0.039698   0.00023374   -0.00053053   -0.000022294
+                    0.000021971   -0.00046803   0.00023202   0.00026454   -0.0000036695   -0.0000071247
+                   -0.000069979   0.0000011269   -0.00052781   -0.0000036524   0.00049617   0.00000058956
+                   -0.000067312   0.00078779   -0.000023318   -0.0000074459   0.00000074186   0.00028134 -->
+
+
+<!-- com is origin !!! -->
+
+<!-- 
+   <xacro:property name="cob" value="0.0 0.0 0.2"/>
+   <xacro:property name="volume" value="0.46"/>
+
+                 <width>0.4</width>
+                <length>0.5</length>
+                <height>0.4</height>
+
+                     7.7979 -0.068773 -1.0332  0.085426 -1.6554 -0.078033
+                    -0.068773    12.22   0.5129  4.0944 -0.058488  0.62726
+                    -1.0332   0.5129  36.599  0.061112 -3.8642  0.10774
+                     0.085426  4.0944  0.061112   5.349 -0.10027  0.21019
+                    -1.6554 -0.058488 -3.8642 -0.10027  8.4269 -0.011162
+                    -0.078033  0.62726  0.10775  0.21019 -0.011162  2.2432
+
+
+                    -0.7482 -0.6948 -7.284 -2.688 -3.0977 -1.05
+
+                    -7.4822 -9.9253 -18.2101 -6.72 -7.7444 -5.2327
+
+
+************************************************************************************************************************************
+
+ <xacro:property name="cob" value="0.004425 -0.005917 -0.0076511"/>
+
+
+                <width>7.28492</width>
+                <length>6.53</length>
+                <height>3.97403</height>
+
+
+                   1.1601E-02   -5.1150E-06    3.8629E-03    2.2529E-05   -7.9199E-05   -6.7153E-05
+                   2.0757E-06    1.3909E-02    1.0488E-06   -4.7497E-04    9.1948E-07    7.8504E-04
+                   3.8872E-03    1.2359E-05    3.9698E-02    2.3374E-04   -5.3053E-04   -2.2294E-05
+                   2.1971E-05   -4.6803E-04    2.3202E-04    2.6454E-04   -3.6695E-06   -7.1247E-06
+                  -6.9979E-05    1.1269E-06   -5.2781E-04   -3.6524E-06    4.9617E-04    5.8956E-07
+                  -6.7312E-05    7.8779E-04   -2.3318E-05   -7.4459E-06    7.4186E-07    2.8134E-04 
+
+
+                      5.4048E-08    2.2904E-08   1.6869E-03  6.0918E-08   3.2263E-08    -1.1442E-10 
+
+                      -4.4441903 -4.1138011 -4.1138011 25.495183 -16.145743 41.546646  -->

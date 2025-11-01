@@ -1,0 +1,16 @@
+<launch>
+    <arg name="model_name" />
+  <arg name="uuv_name" default="$(var model_name)"/>
+
+    <group>
+    <push-ros-namespace namespace="$(var uuv_name)"/>
+
+    <node pkg="uuv_control_cascaded_pid" exec="velocity_control.py" name="velocity_control"
+        output="screen">
+      <remap from="odom" to="/$(var uuv_name)/odom"/>
+      <remap from="cmd_accel" to="/$(var uuv_name)/cmd_accel"/>
+      <param from="$(find-pkg-share uuv_control_cascaded_pid)/config/$(var model_name)/vel_pid_control.yaml"/>
+    </node>
+  </group>
+
+</launch>

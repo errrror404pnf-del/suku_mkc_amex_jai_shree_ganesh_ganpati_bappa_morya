@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+<!-- Copyright (c) 2016 The UUV Simulator Authors.
+     All rights reserved.
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!--
+      The RexROV meshes and hydrodynamic parameters are based on the parameters and dimensions
+      from the SF 30k.
+
+      References:
+        [1] Dukan, Fredrik. "ROV Motion Control Systems." PhD Thesis, NTNU, 2014.
+        [2] Berg, Viktor. Development and Commissioning of a DP system for ROV SF 30k. MS
+            thesis. Institutt for marin teknikk, 2012.
+  -->
+  <!-- includes -->
+  <xacro:include filename="$(find uuv_descriptions)/urdf/rexrov_common.urdf.xacro"/>
+  <xacro:include filename="$(find uuv_sensor_ros_plugins)/urdf/sensor_snippets.xacro"/>
+  <xacro:include filename="$(find uuv_gazebo_ros_plugins)/urdf/snippets.xacro"/>  
+
+  <!-- Parameters -->
+  <xacro:property name="namespace" value="rexrov"/>
+  <xacro:property name="visual_mesh_file" value="file://$(find uuv_descriptions)/meshes/base_link.stl"/>
+  <xacro:property name="prop_mesh_file" value="file://$(find uuv_descriptions)/meshes/prop.dae"/>
+  <xacro:property name="camera_acrylic_mesh" value="file://$(find uuv_descriptions)/meshes/camera_acrylic.stl"/>
+  <!-- Mass, see p.28 in Berg2012 -->
+  <xacro:property name="mass" value="35.175"/>
+
+  <xacro:macro name="rexrov_base" params="namespace *gazebo inertial_reference_frame">
+    <!-- base_link according to ROS conventions: x forward, z up -->
+    <link name="${namespace}/base_link">
+      <inertial>
+        <mass value="${mass}"/>
+        <origin xyz="0 0 0"/>
+          <!-- <inertia ixx="1.487" iyy="2.288" izz="2.05581" ixy="0.006067" iyz="0.003168" ixz="-0.04005"/> -->
+          <!-- <inertia ixx="0.9766" iyy="1.066" izz="1.659" ixy="0.002965" iyz="0.002167" ixz="0.01083"/> -->
+          <inertia ixx="9.339" iyy="10.66" izz="15.61" ixy="0.005984" iyz="0.009528" ixz="0.1033"/>
+          <!-- <inertia ixx="933.9" iyy="1066" izz="1561" ixy="0.5984" iyz="0.9528" ixz="1033"/> -->
+      </inertial>
+
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="${visual_mesh_file}" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </visual>
+    
+      <collision>
+    	<origin xyz="0 0 0" rpy="0 0 0"/>
+    	<geometry>
+      	   <mesh filename="${visual_mesh_file}" scale="0.001 0.001 0.001"/>
+    	</geometry>
+      </collision>
+     </link>
+     
+     <link name="camera_acrylic">
+  <inertial>
+    <origin xyz="0.020694283711414102 -0.08999976827705704 -0.020693515632347143" rpy="0 0 0"/>
+    <mass value="0.5457964868407282"/>
+    <inertia ixx="0.004175" iyy="0.004724" izz="0.004175" ixy="-0.0" iyz="-0.0" ixz="-0.000785"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.239795 -0.090049 0.130017" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="${camera_acrylic_mesh}" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </visual>
+  <collision>
+    <origin xyz="-0.239795 -0.090049 0.130017" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="${camera_acrylic_mesh}" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+<joint name="Camera_joint" type="fixed">
+  <origin xyz="0.239795 0.090049 -0.130017" rpy="0 0 0"/>
+  <parent link="${namespace}/base_link"/>
+  <child link="camera_acrylic"/>
+</joint>
+
+
+
+    <!-- Set up hydrodynamic plugin given as input parameter -->
+    <xacro:insert_block name="gazebo"/>
+
+    <!-- optional: plugin to test compare Gazebo's returned accelerations
+    <gazebo>
+      <plugin name="${namespace}_test_plugin" filename="libuuv_accelerations_test_plugin.so">
+        <link_name>${namespace}/base_link</link_name>
+      </plugin>
+    </gazebo> -->
+
+    <xacro:include filename="$(find uuv_descriptions)/urdf/rexrov_actuators.xacro"/>
+    <xacro:include filename="$(find uuv_descriptions)/urdf/rexrov_sensors.xacro"/>
+
+  </xacro:macro>
+</robot>

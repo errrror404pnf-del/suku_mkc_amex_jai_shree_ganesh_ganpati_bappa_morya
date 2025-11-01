@@ -1,0 +1,6 @@
+publish_world_models:
+    ros__parameters:
+      meshes:
+        loop:
+          mesh: package://uuv_gazebo_worlds/models/loop/meshes/LoopBottom.dae
+          model: loop

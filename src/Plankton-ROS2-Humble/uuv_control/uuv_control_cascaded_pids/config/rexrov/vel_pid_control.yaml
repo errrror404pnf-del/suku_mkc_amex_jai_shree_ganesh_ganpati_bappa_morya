@@ -1,0 +1,36 @@
+/**:
+  ros__parameters:
+    # Linear PID gains (X, Y, Z)
+    linear_x_p: 1.0
+    linear_x_i: 0
+    linear_x_d: 0
+    linear_x_sat: 5.0
+
+    linear_y_p: 1.0
+    linear_y_i: 0
+    linear_y_d: 0
+    linear_y_sat: 5.0
+
+    linear_z_p: 1.0
+    linear_z_i: 0
+    linear_z_d: 0
+    linear_z_sat: 5.0
+
+    # Angular PID gains (Roll, Pitch, Yaw)
+    angular_roll_p: 1.0
+    angular_roll_i: 0
+    angular_roll_d: 0
+    angular_roll_sat: 5.0
+
+    angular_pitch_p: 1.0
+    angular_pitch_i: 0
+    angular_pitch_d: 0
+    angular_pitch_sat: 5.0
+
+    angular_yaw_p: 1.0
+    angular_yaw_i: 0
+    angular_yaw_d: 0
+    angular_yaw_sat: 5.0
+
+    # Use world frame for odometry velocities
+    odom_vel_in_world: true
