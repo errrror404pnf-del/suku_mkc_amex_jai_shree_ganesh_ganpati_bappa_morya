@@ -21,9 +21,14 @@
     The original values, [0.0822, -0.00773, 0.3872] however, seem to
     assume NWU (otherwise cob is below cog?).
     -->
-    <xacro:property name="cob" value="0 0 0.2"/>
+    <!-- <xacro:property name="cob" value="0 0 0.2"/> -->
+    <xacro:property name="cob" value="3.2892  -0.0857  6.4452"/>
+    <!-- cm -->
+
     <!-- Volume, see p.31 in Berg2012 -->
-    <xacro:property name="volume" value="0.4"/>
+    
+    <xacro:property name="volume" value="0.32430"/> 
+    <!-- m3 -->
 
     <xacro:macro name="rexrov_hydro_model" params="namespace">
         <link name="${namespace}/base_link">

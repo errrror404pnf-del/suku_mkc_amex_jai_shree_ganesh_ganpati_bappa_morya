@@ -1,14 +1,14 @@
 /**:
   ros__parameters:
     pid:
-      mass: 30
+      mass: 32.868
       inertial:
-        ixx: 9.339
-        ixy: 0.005984
-        ixz: 0.1033
-        iyy: 10.66
-        iyz: 0.009528
-        izz: 15.61
+        ixx: 933.9
+        ixy: 0.5984
+        ixz: 10.33
+        iyy: 1004
+        iyz: 0.9528
+        izz: 1561
         # ixx: 9.339
         # ixy: 0.005984
         # ixz: 0.1033
